@@ -13,4 +13,8 @@ set( CMAKE_CXX_STANDARD_REQUIRED ON )
 include( ${CMAKE_BINARY_DIR}/conanbuildinfo.cmake )
 conan_basic_setup( TARGETS )
 
+if( ENABLE_TESTS )
+    enable_testing()
+endif()
+
 add_subdirectory( app )

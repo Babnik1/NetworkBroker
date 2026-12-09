@@ -25,6 +25,9 @@ debug:
 	$(eval MODE := Debug)
 	@true
 
+test:
+	./build/bin/BrokerTests --gtest_color=yes
+
 # Дефолтный путь сборки.
 all: conan-profile fetch build
 
@@ -33,4 +36,4 @@ clean:
 	@rm -rf build
 	@rm -rf Broker
 
-.PHONY : conan-profile fetch build all debug
+.PHONY : conan-profile fetch build all debug test
