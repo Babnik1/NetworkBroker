@@ -27,4 +27,5 @@ enum class BrokerCodes
     InternalError           = 9,    /// Другая ошибка.
 
     Unloged                 = 11,   /// Клиент успешно разлогинен.
+    InvalidCreds            = 12,   /// Неверные данные аунтификации.
 };

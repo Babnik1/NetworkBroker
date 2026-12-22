@@ -37,9 +37,10 @@ private:
     /// @brief Авторизация клиента.
     /// @param[in] id ID сессии.
     /// @param[in] name Имя пользователя.
+    /// @param[in] passwd Пароль.
     /// @param[in] session Слабая ссылка на сессию.
     /// @return Код возврата.
-    BrokerCodes Login( SessionId id, const std::string& name, SessionWeakPtr session );
+    BrokerCodes Login( SessionId id, const std::string& name, const std::string& passwd, SessionWeakPtr session );
 
     /// @brief Регистрация клиента.
     /// @param[in] id ID сессии.

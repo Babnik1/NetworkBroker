@@ -57,7 +57,7 @@ TEST( MessageBrokerTest, Login )
         std::move( topicManager ) );
 
     EXPECT_EQ(
-        broker.HandleCommand( 42, "LOGIN alex", {} ),
+        broker.HandleCommand( 42, "LOGIN alex 1234", {} ),
         "OK\n" );
 
     EXPECT_EQ(
@@ -76,15 +76,15 @@ TEST( MessageBrokerTest, LoginClientNotFound )
     auto topicManager = std::make_unique< MockTopicManager >();
 
     clientManager->connectResult =
-        ClientsCodes::ClientNotFound;
+        ClientsCodes::InvalidCreds;
 
     MessageBroker broker(
         std::move( clientManager ),
         std::move( topicManager ) );
 
     EXPECT_EQ(
-        broker.HandleCommand( 42, "LOGIN alex", {} ),
-        "ERROR Client not found\n" );
+        broker.HandleCommand( 42, "LOGIN alex 1234", {} ),
+        "ERROR Incorrect name or password\n" );
 }
 
 /// @brief Тест: Неуспешный логин. Клиент уже подключен.
@@ -101,7 +101,7 @@ TEST( MessageBrokerTest, LoginAlreadyConnected )
         std::move( topicManager ) );
 
     EXPECT_EQ(
-        broker.HandleCommand( 42, "LOGIN alex", {} ),
+        broker.HandleCommand( 42, "LOGIN alex 1234", {} ),
         "ERROR Client already connected\n" );
 }
 
@@ -118,7 +118,7 @@ TEST( MessageBrokerTest, Register )
         std::move( topicManager ) );
 
     EXPECT_EQ(
-        broker.HandleCommand( 42, "REGISTER alex", {} ),
+        broker.HandleCommand( 42, "REGISTER alex 1234", {} ),
         "OK\n" );
 
     EXPECT_EQ(
@@ -148,7 +148,7 @@ TEST( MessageBrokerTest, RegisterExistingClient )
         std::move( topicManager ) );
 
     EXPECT_EQ(
-        broker.HandleCommand( 42, "REGISTER alex", {} ),
+        broker.HandleCommand( 42, "REGISTER alex 1234", {} ),
         "ERROR Client already exists\n" );
 }
 
@@ -166,7 +166,7 @@ TEST( MessageBrokerTest, RegisterInternalError )
         std::move( topicManager ) );
 
     EXPECT_EQ(
-        broker.HandleCommand( 42, "REGISTER alex", {} ),
+        broker.HandleCommand( 42, "REGISTER alex 1234", {} ),
         "ERROR Internal error\n" );
 }
 

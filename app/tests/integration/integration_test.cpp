@@ -131,7 +131,7 @@ TEST_F( MessageBrokerIntegrationTest, CreateTopic )
     EXPECT_EQ(
         broker->HandleCommand(
             42,
-            "REGISTER alex",
+            "REGISTER alex placeholder",
             session ),
         "OK\n" );
 
@@ -180,14 +180,14 @@ TEST_F( MessageBrokerIntegrationTest, SubscribeTopic )
     ASSERT_EQ(
         broker->HandleCommand(
             42,
-            "REGISTER alex",
+            "REGISTER alex placeholder",
             sessionAlex ),
         "OK\n" );
 
     ASSERT_EQ(
         broker->HandleCommand(
             43,
-            "REGISTER bob",
+            "REGISTER bob placeholder",
             sessionBob ),
         "OK\n" );
 
@@ -239,14 +239,14 @@ TEST_F( MessageBrokerIntegrationTest, UnsubscribeTopic )
     ASSERT_EQ(
         broker->HandleCommand(
             42,
-            "REGISTER alex",
+            "REGISTER alex placeholder",
             sessionAlex ),
         "OK\n" );
 
     ASSERT_EQ(
         broker->HandleCommand(
             43,
-            "REGISTER bob",
+            "REGISTER bob placeholder",
             sessionBob ),
         "OK\n" );
 
@@ -305,14 +305,14 @@ TEST_F( MessageBrokerIntegrationTest, Publish )
     ASSERT_EQ(
         broker->HandleCommand(
             42,
-            "REGISTER alex",
+            "REGISTER alex placeholder",
             sessionAlex ),
         "OK\n" );
 
     ASSERT_EQ(
         broker->HandleCommand(
             43,
-            "REGISTER bob",
+            "REGISTER bob placeholder",
             sessionBob ),
         "OK\n" );
 
@@ -358,7 +358,7 @@ TEST_F( MessageBrokerIntegrationTest, FullScenario )
     ASSERT_EQ(
         broker->HandleCommand(
             42,
-            "REGISTER alex",
+            "REGISTER alex placeholder",
             sessionAlex ),
         "OK\n" );
 
@@ -366,7 +366,7 @@ TEST_F( MessageBrokerIntegrationTest, FullScenario )
     ASSERT_EQ(
         broker->HandleCommand(
             43,
-            "REGISTER bob",
+            "REGISTER bob plcadeholder",
             sessionBob ),
         "OK\n" );
 
@@ -430,14 +430,14 @@ TEST_F( MessageBrokerIntegrationTest, PublishToSubscriber )
     ASSERT_EQ(
         broker->HandleCommand(
             42,
-            "REGISTER alex",
+            "REGISTER alex placeholder",
             alexSession ),
         "OK\n" );
 
     ASSERT_EQ(
         broker->HandleCommand(
             43,
-            "REGISTER bob",
+            "REGISTER bob placeholder",
             bobSession ),
         "OK\n" );
 

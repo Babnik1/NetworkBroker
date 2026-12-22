@@ -7,14 +7,19 @@
 #include <gtest/gtest.h>
 #include <fstream>
 #include <string>
+#include <format>
 
 #include "db/json_client_repository.h"
+#include "mocks/mock_passwd_verifier.h"
 
 namespace
 {
 
 /// @brief Тестовый файл БД.
 const std::string testDbFile = "test_clients.json";
+
+/// @brief Тестовый хеш пароля.
+const std::string placeHolderHash = CreateHash( "placeholder" );
 
 /// @brief Удаление тестового файла БД.
 void RemoveTestDatabase()
@@ -40,14 +45,20 @@ TEST( JsonClientRepositoryTest, LoadClients )
     RemoveTestDatabase();
 
     CreateDatabase(
-        R"({
-            "100": {
-                "name": "alex"
-            },
-            "200": {
-                "name": "bob"
-            }
-        })" );
+        std::format(
+        R"({{
+            "100": {{
+                "name": "alex",
+                "secret": "{}"
+            }},
+            "200": {{
+                "name": "bob",
+                "secret": "{}"
+            }}
+        }})",
+        placeHolderHash,
+        placeHolderHash 
+        ) );
 
     JsonRepository repository( testDbFile );
 
@@ -102,10 +113,14 @@ TEST( JsonClientRepositoryTest, LoadClientsInvalidJson )
     RemoveTestDatabase();
 
     CreateDatabase(
-        R"({
-            "100": {
-                "name": "alex"
-        })" );
+        std::format(
+        R"({{
+            "100": {{
+                "name": "alex",
+                "secret": "{}"
+        }})",
+        placeHolderHash
+        ) );
 
     JsonRepository repository( testDbFile );
 
@@ -126,7 +141,7 @@ TEST( JsonClientRepositoryTest, SaveClient )
 
     JsonRepository repository( testDbFile );
 
-    Client client( 100, "alex", "placeholder" );
+    Client client( 100, "alex", CreateHash( "placeholder" ) );
 
     EXPECT_TRUE(
         repository.SaveClient( client ) );
@@ -154,11 +169,15 @@ TEST( JsonClientRepositoryTest, SaveClientUpdate )
     RemoveTestDatabase();
 
     CreateDatabase(
-        R"({
-            "100": {
-                "name": "alex"
-            }
-        })" );
+        std::format(
+        R"({{
+            "100": {{
+                "name": "alex",
+                "secret": "{}"
+            }}
+        }})",
+        placeHolderHash 
+        ) );
 
     JsonRepository repository( testDbFile );
 
@@ -191,7 +210,7 @@ TEST( JsonClientRepositoryTest, SaveClientFileNotFound )
 
     JsonRepository repository( testDbFile );
 
-    Client client( 100, "alex", "placeholder" );
+    Client client( 100, "alex", CreateHash( "placeholder" ) );
 
     EXPECT_FALSE(
         repository.SaveClient( client ) );
@@ -205,10 +224,14 @@ TEST( JsonClientRepositoryTest, SaveClientInvalidJson )
     RemoveTestDatabase();
 
     CreateDatabase(
-        R"({
-            "100": {
-                "name": "alex"
-        })" );
+        std::format(
+        R"({{
+            "100": {{
+                "name": "alex",
+                "secret": "{}"
+        }})",
+        placeHolderHash
+    ) );
 
     JsonRepository repository( testDbFile );
 
@@ -226,14 +249,20 @@ TEST( JsonClientRepositoryTest, DeleteClient )
     RemoveTestDatabase();
 
     CreateDatabase(
-        R"({
-            "100": {
-                "name": "alex"
-            },
-            "200": {
-                "name": "bob"
-            }
-        })" );
+        std::format(
+        R"({{
+            "100": {{
+                "name": "alex",
+                "secret": "{}"
+            }},
+            "200": {{
+                "name": "bob",
+                "secret": "{}"
+            }}
+        }})",
+        placeHolderHash,
+        placeHolderHash 
+    ) );
 
     JsonRepository repository( testDbFile );
 
@@ -263,11 +292,15 @@ TEST( JsonClientRepositoryTest, DeleteClientNotFound )
     RemoveTestDatabase();
 
     CreateDatabase(
-        R"({
-            "100": {
-                "name": "alex"
-            }
-        })" );
+        std::format(
+        R"({{
+            "100": {{
+                "name": "alex",
+                "secret": "{}"
+            }}
+        }})",
+        placeHolderHash 
+    ) );
 
     JsonRepository repository( testDbFile );
 
@@ -306,10 +339,14 @@ TEST( JsonClientRepositoryTest, DeleteClientInvalidJson )
     RemoveTestDatabase();
 
     CreateDatabase(
-        R"({
-            "100": {
-                "name": "alex"
-        })" );
+        std::format(
+        R"({{
+            "100": {{
+                "name": "alex",
+                "secret": "{}"
+        }})",
+        placeHolderHash 
+    ) );
 
     JsonRepository repository( testDbFile );
 

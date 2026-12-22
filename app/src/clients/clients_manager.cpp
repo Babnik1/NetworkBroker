@@ -98,7 +98,7 @@ ClientsCodes ClientManager::ConnectClient( const std::string& name, SessionId id
             if ( !passVer_->CheckHash( passwd, reference ) )
             {
                 ERROR_LOG( "Invalid password for " << name );
-                return ClientsCodes::InvalidPassword;
+                return ClientsCodes::InvalidCreds;
             }
             if ( client.GetSessionId() != 0 )
             {
@@ -119,7 +119,7 @@ ClientsCodes ClientManager::ConnectClient( const std::string& name, SessionId id
         }
     }
     WARNING_ALL( "Failed to authorize client: " << name << ". Client is not found." );
-    return ClientsCodes::ClientNotFound;
+    return ClientsCodes::InvalidCreds;
 }
 
 void ClientManager::DisconnectClient( SessionId id )

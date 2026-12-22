@@ -14,6 +14,7 @@
 #include <vector>
 #include "topics/topic_manager.h"
 #include "logs/log.h"
+#include <utility>
 
 
 namespace  
@@ -75,9 +76,28 @@ std::string CodeToString( BrokerCodes rc )
         case BrokerCodes::Unloged:
             return "SUCCESS You are unloged\n";
 
+        case BrokerCodes::InvalidCreds:
+            return "ERROR Incorrect name or password\n";
+
         default:
             return "ERROR Internal error\n";
     }
+}
+
+/// @brief Получение логина и пароля из присланных пользователем аргументов.
+/// @param arg Присланные пользователем аргументы.
+/// @return Пара: логин-пароль.
+std::pair< std::string, std::string > GetAuthCreds( std::string& arg )
+{
+    std::istringstream pub( arg );
+    std::pair< std::string, std::string > creds;
+
+    pub >> creds.first;
+
+    std::getline( pub, creds.second );
+
+    creds.second.erase( 0, 1 );
+    return creds;
 }
 
 } // anonimous namespace
@@ -127,7 +147,9 @@ std::string MessageBroker::HandleCommand( SessionId id, const std::string& comma
                 DEBUG_LOG( "Argument is empty" );
                 return CodeToString( BrokerCodes::InvalidCommand );
             }
-            rc = Login( id, argument, session );
+            std::pair< std::string, std::string > creds = GetAuthCreds( argument );
+
+            rc = Login( id, creds.first, creds.second, session );
             break;
         }
         case Actions::REGISTER:
@@ -137,30 +159,9 @@ std::string MessageBroker::HandleCommand( SessionId id, const std::string& comma
                 DEBUG_LOG( "Argument is empty" );
                 return CodeToString( BrokerCodes::InvalidCommand );
             }
+            std::pair< std::string, std::string > creds = GetAuthCreds( argument );
 
-            std::istringstream pub( argument );
-
-            std::string name;
-            std::string passwd;
-
-            pub >> name;
-            if ( name.empty() )
-            {
-                DEBUG_LOG( "REGISTER: Name is empty" );
-                return CodeToString( BrokerCodes::InvalidCommand );
-            }
-
-            std::getline( pub, passwd );
-
-            if ( passwd.empty() )
-            {
-                DEBUG_LOG( "REGISTER: Password is empty" );
-                return CodeToString( BrokerCodes::InvalidCommand );
-            }
-
-            passwd.erase( 0, 1 );
-
-            rc = Register( id, name, passwd, session );
+            rc = Register( id, creds.first, creds.second, session );
             break;
         }
         case Actions::SUBSCRIBE:
@@ -238,10 +239,9 @@ std::string MessageBroker::HandleCommand( SessionId id, const std::string& comma
     return CodeToString( rc );
 }
 
-BrokerCodes MessageBroker::Login( SessionId id, const std::string& name, SessionWeakPtr session )
+BrokerCodes MessageBroker::Login( SessionId id, const std::string& name, const std::string& passwd, SessionWeakPtr session )
 {
-    const std::string placeholder; // @todo 
-    return static_cast< BrokerCodes >( cliManager_->ConnectClient( name , id, placeholder, session ) );
+    return static_cast< BrokerCodes >( cliManager_->ConnectClient( name , id, passwd, session ) );
 }
 
 BrokerCodes MessageBroker::Register( SessionId id, const std::string& name, const std::string& passwd, SessionWeakPtr session )
