@@ -41,7 +41,9 @@ std::vector< Client > JsonRepository::LoadClients()
     {
         file >> jsonClients;
         file.close();
-   
+        
+        INFO_ALL( "Loading clients database..." );
+        int64_t count = 0;
         for ( const auto& [ key, value ] : jsonClients.items() )
         {
             Client client
@@ -52,7 +54,10 @@ std::vector< Client > JsonRepository::LoadClients()
             };
 
             clients.push_back( client );
+            DEBUG_LOG( "Client id: " << client.GetId() << " name: " << client.GetName() << " loaded." );
+            count++;
         }
+        INFO_ALL( count << " users were loaded successfully!" );
     }
     catch ( const std::exception& e )
     {
