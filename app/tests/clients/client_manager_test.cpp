@@ -7,6 +7,7 @@
 #include <boost/asio.hpp>
 #include "clients/clients_manager.h"
 #include "mocks/mock_client_repository.h"
+#include "mocks/mock_passwd_verifier.h"
 
 namespace
 {
@@ -81,7 +82,7 @@ TEST( ClientManagerTest, ConnectClient )
     auto repository = std::make_unique< MockClientRepository >();
 
     repository->AddClient(
-        Client( 100, "alex", "placeholder" ) );
+        Client( 100, "alex", CreateHash( "placeholder" ) ) );
 
     ClientManager manager(
         std::move( repository ) );
@@ -128,7 +129,7 @@ TEST( ClientManagerTest, ConnectClientNotFound )
             42,
             "placeholder",
             session ),
-        ClientsCodes::ClientNotFound );
+        ClientsCodes::InvalidCreds );
 }
 
 
@@ -138,7 +139,7 @@ TEST( ClientManagerTest, ConnectClientAlreadyConnected )
     auto repository = std::make_unique< MockClientRepository >();
 
     repository->AddClient(
-        Client( 100, "alex", "placeholder" ) );
+        Client( 100, "alex", CreateHash( "placeholder" ) ) );
 
     ClientManager manager(
         std::move( repository ) );
@@ -175,7 +176,7 @@ TEST( ClientManagerTest, GetClientId )
     auto repository = std::make_unique< MockClientRepository >();
 
     repository->AddClient(
-        Client( 100, "alex", "placeholder" ) );
+        Client( 100, "alex", CreateHash( "placeholder" ) ) );
 
     ClientManager manager(
         std::move( repository ) );
@@ -211,7 +212,7 @@ TEST( ClientManagerTest, GetClientIdNotFound )
     auto repository = std::make_unique< MockClientRepository >();
 
     repository->AddClient(
-        Client( 100, "alex", "placeholder" ) );
+        Client( 100, "alex", CreateHash( "placeholder" ) ) );
 
     ClientManager manager(
         std::move( repository ) );
@@ -236,7 +237,7 @@ TEST( ClientManagerTest, DisconnectClient )
     auto repository = std::make_unique< MockClientRepository >();
 
     repository->AddClient(
-        Client( 100, "alex", "placeholder" ) );
+        Client( 100, "alex", CreateHash( "placeholder" ) ) );
 
     ClientManager manager(
         std::move( repository ) );
@@ -270,7 +271,7 @@ TEST( ClientManagerTest, DisconnectClientNotFound )
     auto repository = std::make_unique< MockClientRepository >();
 
     repository->AddClient(
-        Client( 100, "alex", "placeholder" ) );
+        Client( 100, "alex", CreateHash( "placeholder" ) ) );
 
     ClientManager manager(
         std::move( repository ) );
@@ -286,7 +287,7 @@ TEST( ClientManagerTest, RemoveClient )
     auto repository = std::make_unique< MockClientRepository >();
 
     repository->AddClient(
-        Client( 100, "alex", "placeholder" ) );
+        Client( 100, "alex", CreateHash( "placeholder" ) ) );
 
     auto* repositoryPtr = repository.get();
 
@@ -321,7 +322,7 @@ TEST( ClientManagerTest, RemoveClientDatabaseError )
     auto repository = std::make_unique< MockClientRepository >();
 
     repository->AddClient(
-        Client( 100, "alex", "placeholder" ) );
+        Client( 100, "alex", CreateHash( "placeholder" ) ) );
 
     repository->SetDeleteResult( false );
 
@@ -339,7 +340,7 @@ TEST( ClientManagerTest, UnloginClient )
     auto repository = std::make_unique< MockClientRepository >();
 
     repository->AddClient(
-        Client( 100, "alex", "placeholder" ) );
+        Client( 100, "alex", CreateHash( "placeholder" ) ) );
 
     ClientManager manager(
         std::move( repository ) );
